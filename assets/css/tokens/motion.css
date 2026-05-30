@@ -1,0 +1,147 @@
+/**
+ * Aries Victoria — Motion Tokens
+ * ─────────────────────────────────
+ * Durations, easing curves, and pre-composed
+ * transition shorthands for consistent animation
+ * across the entire theme.
+ *
+ * All animations respect prefers-reduced-motion
+ * — handled globally in base/reset.css.
+ *
+ * @package AriasVictoria
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * DURATIONS
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Instant — state changes that should feel immediate (e.g. toggle checked) */
+  --duration-0:         0ms;
+
+  /** Micro feedback — pressed states, icon swaps */
+  --duration-75:        75ms;
+
+  /** Fast — hover color/opacity, small element appearance */
+  --duration-100:       100ms;
+
+  /** Default fast — most hover transitions */
+  --duration-150:       150ms;
+
+  /** Default — standard UI transitions (buttons, inputs, nav) */
+  --duration-200:       200ms;
+
+  /** Deliberate — drawer open, dropdown expand, tabs */
+  --duration-300:       300ms;
+
+  /** Slow — modal entrance, page transitions */
+  --duration-400:       400ms;
+
+  /** Slower — hero animations, complex entrance sequences */
+  --duration-500:       500ms;
+
+  /** Slowest — oversized display animations */
+  --duration-700:       700ms;
+
+  /** Long — skeleton loaders, pulsing states */
+  --duration-1000:      1000ms;
+
+  /** Extra long — repeating / looping animations */
+  --duration-1500:      1500ms;
+  --duration-2000:      2000ms;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * EASING CURVES
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Standard — enters and exits gracefully. Default for most transitions. */
+  --ease-standard:      cubic-bezier(0.4, 0, 0.2, 1);
+
+  /** Ease In — elements leaving the screen (fade out, slide out) */
+  --ease-in:            cubic-bezier(0.4, 0, 1, 1);
+
+  /** Ease Out — elements entering the screen (fade in, slide in) */
+  --ease-out:           cubic-bezier(0, 0, 0.2, 1);
+
+  /** Spring — playful, slightly overshoots. Drawers, modals, toasts. */
+  --ease-spring:        cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /** Sharp — snappy. Product card quick-add, swatch selection. */
+  --ease-sharp:         cubic-bezier(0.4, 0, 0.6, 1);
+
+  /** Linear — opacity pulses, skeleton shimmer */
+  --ease-linear:        linear;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * PRE-COMPOSED TRANSITIONS
+   * Use these on components instead of writing longhand each time.
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Color-only transitions — text, background, border */
+  --transition-color:
+    color            var(--duration-150) var(--ease-standard),
+    background-color var(--duration-150) var(--ease-standard),
+    border-color     var(--duration-150) var(--ease-standard),
+    fill             var(--duration-150) var(--ease-standard),
+    stroke           var(--duration-150) var(--ease-standard);
+
+  /** Transform only — translate, scale, rotate */
+  --transition-transform:
+    transform        var(--duration-200) var(--ease-standard);
+
+  /** Opacity only */
+  --transition-opacity:
+    opacity          var(--duration-200) var(--ease-standard);
+
+  /** Shadow only — card hover, button active */
+  --transition-shadow:
+    box-shadow       var(--duration-200) var(--ease-standard);
+
+  /** Combined color + transform — most interactive elements */
+  --transition-base:
+    color            var(--duration-150) var(--ease-standard),
+    background-color var(--duration-150) var(--ease-standard),
+    border-color     var(--duration-150) var(--ease-standard),
+    transform        var(--duration-200) var(--ease-standard),
+    box-shadow       var(--duration-200) var(--ease-standard);
+
+  /** Visibility — elements that appear/disappear (dropdowns, tooltips) */
+  --transition-visibility:
+    opacity          var(--duration-200) var(--ease-standard),
+    visibility       var(--duration-200) var(--ease-standard),
+    transform        var(--duration-200) var(--ease-out);
+
+  /** Drawer / Panel entrance */
+  --transition-drawer:
+    transform        var(--duration-300) var(--ease-out),
+    opacity          var(--duration-300) var(--ease-out);
+
+  /** Modal entrance */
+  --transition-modal:
+    opacity          var(--duration-300) var(--ease-out),
+    transform        var(--duration-300) var(--ease-spring);
+
+  /** Gallery/image swap */
+  --transition-gallery:
+    opacity          var(--duration-200) var(--ease-standard);
+
+  /** Skeleton shimmer animation name (used with @keyframes) */
+  --skeleton-duration: var(--duration-1500);
+  --skeleton-ease:     var(--ease-linear);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * STAGGER DELAYS
+   * For sequenced entrance animations (product grids, nav items)
+   * ───────────────────────────────────────────────────────────────────────── */
+  --stagger-1:          0ms;
+  --stagger-2:          50ms;
+  --stagger-3:          100ms;
+  --stagger-4:          150ms;
+  --stagger-5:          200ms;
+  --stagger-6:          250ms;
+
+}

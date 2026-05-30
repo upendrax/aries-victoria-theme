@@ -1,0 +1,135 @@
+/**
+ * Aries Victoria — Hero Section
+ * ────────────────────────────────
+ * Full-bleed homepage hero with background image + gradient overlay.
+ * Left-aligned content on desktop, bottom-anchored on mobile.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SECTION SHELL
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.hero {
+  position:    relative;
+  display:     flex;
+  align-items: center;
+  min-height:  100vh;
+  overflow:    hidden;
+  background:  var(--color-bg-inverse); /* solid fallback when no image */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BACKGROUND IMAGE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.hero__bg {
+  position: absolute;
+  inset:    0;
+  z-index:  0;
+}
+
+.hero__bg img {
+  width:            100%;
+  height:           100%;
+  object-fit:       cover;
+  object-position:  center;
+  display:          block;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * OVERLAY — darkens image so headline is always legible
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.hero__overlay {
+  position:   absolute;
+  inset:      0;
+  z-index:    1;
+  background: linear-gradient(
+    105deg,
+    rgba(0, 0, 0, 0.65)  0%,
+    rgba(0, 0, 0, 0.30) 55%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * CONTENT BODY
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.hero__body {
+  position:    relative;
+  z-index:     var(--z-raised);
+  width:       100%;
+  padding-block: var(--space-20);
+}
+
+.hero__content {
+  max-width: 580px;
+}
+
+.hero__heading {
+  font-size:      clamp(2.75rem, 7vw, 5.5rem);
+  font-weight:    var(--weight-black);
+  font-family:    var(--font-heading);
+  line-height:    var(--leading-none);
+  letter-spacing: var(--tracking-tightest);
+  color:          #ffffff;
+  margin:         0 0 var(--space-5);
+}
+
+.hero__subheading {
+  font-family: var(--font-mono);
+  font-size:   clamp(var(--text-base), 2vw, var(--text-xl));
+  color:       rgba(255, 255, 255, 0.82);
+  line-height: var(--leading-relaxed);
+  margin:      0 0 var(--space-8);
+  max-width:   460px;
+}
+
+.hero__actions {
+  display:   flex;
+  gap:       var(--space-3);
+  flex-wrap: wrap;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MOBILE — anchor content to bottom, shorten height
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .hero {
+    min-height: 80vh;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height:  70vh;
+    align-items: flex-end;
+  }
+
+  .hero__body {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  /* On mobile the gradient comes from the bottom */
+  .hero__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.78)  0%,
+      rgba(0, 0, 0, 0.35) 55%,
+      rgba(0, 0, 0, 0.08) 100%
+    );
+  }
+}

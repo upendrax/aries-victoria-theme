@@ -1,0 +1,343 @@
+/**
+ * Aries Victoria — CSS Reset
+ * ────────────────────────────
+ * Modern, minimal reset that removes browser inconsistencies
+ * while preserving useful defaults.
+ *
+ * Includes:
+ *  - Box model normalisation
+ *  - Typography baseline
+ *  - Media element defaults
+ *  - Accessibility: focus-visible, reduced-motion, sr-only
+ *  - WordPress alignment helpers
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BOX MODEL
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * ROOT
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust:    100%;
+  text-size-adjust:         100%;
+  tab-size:                 4;
+  scroll-behavior:          smooth;
+  /* Prevent width jump when scroll appears/disappears */
+  scrollbar-gutter:         stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BODY
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+body {
+  line-height:                1.5;
+  -webkit-font-smoothing:     antialiased;
+  -moz-osx-font-smoothing:    grayscale;
+  text-rendering:             optimizeLegibility;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * TYPOGRAPHY
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  font-size:   inherit;
+  font-weight: inherit;
+  overflow-wrap: break-word;
+}
+
+p, blockquote, dl, dd, figure, pre {
+  overflow-wrap: break-word;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * LISTS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+ul,
+ol {
+  list-style: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * LINKS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+a {
+  color:           inherit;
+  text-decoration: none;
+}
+
+a:not([class]) {
+  /* Preserve underline for bare links (accessibility) */
+  text-decoration-skip-ink: auto;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MEDIA
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display:   block;
+  max-width: 100%;
+  height:    auto;
+}
+
+img {
+  font-style: italic; /* Shows alt text in italics when image fails */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FORMS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+input,
+button,
+textarea,
+select,
+optgroup {
+  font: inherit;
+}
+
+button {
+  cursor:     pointer;
+  background: none;
+  border:     none;
+  padding:    0;
+  color:      inherit;
+}
+
+fieldset {
+  border: none;
+}
+
+legend {
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Remove number input spinners */
+input[type='number'] {
+  -moz-appearance:    textfield;
+  appearance:         textfield;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance:         none;
+  margin:             0;
+}
+
+/* Remove search input clear button */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * TABLES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+table {
+  border-collapse: collapse;
+  border-spacing:  0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FOCUS — ACCESSIBILITY
+ * Never suppress focus indicators — replace instead.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* Remove default outline only when :focus-visible is supported */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Custom focus ring — matches brand */
+:focus-visible {
+  outline:        2px solid var(--color-border-focus, #266EF1);
+  outline-offset: 3px;
+  border-radius:  var(--radius-xs, 2px);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * REDUCED MOTION
+ * Respect user OS preference — disable all transitions/animations.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SCREEN READER UTILITIES
+ * Visually hidden but available to assistive technology.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.sr-only {
+  position:   absolute;
+  width:      1px;
+  height:     1px;
+  padding:    0;
+  margin:     -1px;
+  overflow:   hidden;
+  clip:       rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border:     0;
+}
+
+/* Becomes visible on focus (skip links, etc.) */
+.sr-only--focusable:focus,
+.sr-only--focusable:focus-within {
+  position:   static;
+  width:      auto;
+  height:     auto;
+  padding:    var(--space-2, 8px) var(--space-4, 16px);
+  margin:     0;
+  overflow:   visible;
+  clip:       auto;
+  white-space: normal;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SKIP LINK (Accessibility)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.skip-link:focus {
+  position:   fixed;
+  top:        var(--space-4, 16px);
+  left:       var(--space-4, 16px);
+  z-index:    var(--z-max, 9999);
+  padding:    var(--space-3, 12px) var(--space-5, 20px);
+  background: var(--color-interactive, #266EF1);
+  color:      var(--color-text-on-accent, #fff);
+  font-size:  var(--text-sm, 13px);
+  font-weight: var(--weight-semibold, 600);
+  border-radius: var(--radius-sm, 4px);
+  text-decoration: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MISC
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* Selection colour */
+::selection {
+  background-color: var(--color-interactive, #266EF1);
+  color:            var(--primitive-white, #FFFFFF);
+}
+
+/* Horizontal rule */
+hr {
+  border:     none;
+  border-top: 1px solid var(--color-border-subtle);
+  margin:     0;
+}
+
+/* Hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
+/* Alpine.js cloak — hide elements until Alpine initialises */
+[x-cloak] {
+  display: none !important;
+}
+
+/* Pointer cursor for interactive elements */
+[role='button'],
+[role='tab'],
+[role='radio'],
+[role='checkbox'] {
+  cursor: pointer;
+}
+
+/* Disabled cursor */
+[disabled],
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * WORDPRESS CORE CLASSES
+ * Keep WP-generated elements styled correctly.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.alignleft  { float: left;  margin-right: var(--space-6, 24px); margin-bottom: var(--space-4, 16px); }
+.alignright { float: right; margin-left:  var(--space-6, 24px); margin-bottom: var(--space-4, 16px); }
+.aligncenter { text-align: center; margin-left: auto; margin-right: auto; display: block; }
+.alignwide  { max-width: var(--container-xl, 1280px); }
+.alignfull  { max-width: 100%; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+
+.wp-caption { max-width: 100%; }
+.wp-caption-text { font-size: var(--text-xs, 12px); color: var(--color-text-tertiary); margin-top: var(--space-2, 8px); }
+
+.gallery { display: grid; gap: var(--space-2, 8px); }
+.gallery-columns-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery-columns-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery-columns-4 { grid-template-columns: repeat(4, 1fr); }
+.gallery-item img  { width: 100%; height: 100%; object-fit: cover; }
+
+/* Sticky post */
+.sticky { /* intentionally empty — style in context */ }
+
+/* Screen reader text (WP standard) */
+.screen-reader-text {
+  clip:         rect(1px, 1px, 1px, 1px);
+  position:     absolute !important;
+  height:       1px;
+  width:        1px;
+  overflow:     hidden;
+  white-space:  nowrap;
+}

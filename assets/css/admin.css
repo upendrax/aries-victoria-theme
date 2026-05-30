@@ -1,0 +1,122 @@
+/**
+ * Aries Victoria — Admin CSS
+ * ───────────────────────────
+ * Styles for the WP admin variation gallery UI in the product edit screen.
+ * Also styles the pa_color swatch color picker field.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * VARIATION GALLERY
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.av-variation-gallery {
+  margin: 12px 0 8px;
+  padding: 12px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.av-variation-gallery__label {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.av-variation-gallery__label .description {
+  display: block;
+  margin-top: 3px;
+  color: #666;
+  font-style: italic;
+}
+
+
+/* ── Thumbnail strip ──────────────────────────────────────────────────────── */
+
+.av-variation-gallery__thumbs {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            8px;
+  list-style:     none;
+  margin:         0 0 10px;
+  padding:        0;
+  min-height:     68px;
+}
+
+.av-variation-gallery__thumb-item {
+  position:  relative;
+  flex:      0 0 auto;
+  cursor:    grab;
+  opacity:   1;
+  transition: opacity 0.2s;
+}
+
+.av-variation-gallery__thumb-item.is-dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.av-variation-gallery__thumb-item.is-drop-target {
+  outline: 2px dashed #2271b1;
+  outline-offset: 2px;
+}
+
+.av-variation-gallery__thumb-item img {
+  display:       block;
+  width:         60px;
+  height:        60px;
+  object-fit:    cover;
+  border-radius: 3px;
+  border:        1px solid #ddd;
+}
+
+.av-variation-gallery__remove {
+  position:      absolute;
+  top:           -6px;
+  right:         -6px;
+  width:         18px;
+  height:        18px;
+  padding:       0;
+  background:    #cc1818;
+  color:         #fff;
+  border:        none;
+  border-radius: 50%;
+  font-size:     12px;
+  line-height:   1;
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.av-variation-gallery__thumb-item:hover .av-variation-gallery__remove {
+  opacity: 1;
+}
+
+
+/* ── Add Images button ───────────────────────────────────────────────────── */
+
+.av-variation-gallery__add {
+  font-size: 12px !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SWATCH COLOR PICKER (pa_color term edit)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* The wp-color-picker widget renders a .wp-picker-container wrapper */
+.term-swatch-color-wrap .wp-picker-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.term-swatch-color-wrap .description {
+  margin-top: 6px;
+  color: #666;
+}

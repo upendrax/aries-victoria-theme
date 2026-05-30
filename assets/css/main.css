@@ -1,0 +1,78 @@
+/**
+ * Aries Victoria — Main CSS Entry Point
+ * ────────────────────────────────────────
+ * Imports all CSS in the correct cascade order:
+ *
+ *   1. Tokens     — design system variables (no output)
+ *   2. Base       — reset + global defaults
+ *   3. Components — reusable UI components
+ *   4. Sections   — page-level layout sections
+ *
+ * WooCommerce-specific styles live in woocommerce.css
+ * and are loaded separately only on WC pages.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─── 1. Tokens ──────────────────────────────────────────────────────────── */
+@import 'tokens/primitives.css';
+@import 'tokens/semantic.css';
+@import 'tokens/typography.css';
+@import 'tokens/spacing.css';
+@import 'tokens/motion.css';
+@import 'tokens/shadows.css';
+
+
+/* ─── 2. Base ────────────────────────────────────────────────────────────── */
+@import 'base/reset.css';
+@import 'base/global.css';
+
+
+/* ─── 3. Components ─────────────────────────────────────────────────────── */
+/* UI Primitives — built ✓ */
+@import 'components/spinner.css';
+@import 'components/button.css';
+@import 'components/badge.css';
+@import 'components/input.css';
+@import 'components/select.css';
+@import 'components/checkbox-radio.css';
+@import 'components/toggle.css';
+@import 'components/quantity-input.css';
+@import 'components/price.css';
+@import 'components/star-rating.css';
+@import 'components/breadcrumb.css';
+
+/* Product Card — built ✓ */
+@import 'components/product-card.css';
+
+/* Filter Panel — built ✓ */
+@import 'components/filter-panel.css';
+
+/* UI Patterns — coming next */
+/* @import 'components/toast.css';           */
+/* @import 'components/tooltip.css';         */
+/* @import 'components/modal.css';           */
+/* @import 'components/accordion.css';       */
+/* @import 'components/tabs.css';            */
+/* @import 'components/progress-bar.css';    */
+/* @import 'components/swatches.css';        */
+
+
+/* ─── 4. Sections ───────────────────────────────────────────────────────── */
+/* Global layout — built ✓ */
+@import 'sections/shop.css';
+@import 'sections/pages.css';
+@import 'sections/announcement-bar.css';
+@import 'sections/header.css';
+@import 'sections/mega-menu.css';
+@import 'sections/mobile-menu.css';
+@import 'sections/cart-drawer.css';
+@import 'sections/search-overlay.css';
+@import 'sections/footer.css';
+
+/* Homepage sections — built ✓ */
+@import 'sections/hero.css';
+@import 'sections/collection-tiles.css';
+@import 'sections/category-feature.css';
+@import 'sections/featured-carousel.css';

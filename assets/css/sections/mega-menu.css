@@ -1,0 +1,202 @@
+/**
+ * Aries Victoria — Mega Menu
+ * ────────────────────────────
+ * Full-width dropdown panel anchored to the bottom of the sticky header.
+ * Activated by adding the CSS class "mega-menu" to a top-level menu item
+ * in Appearance → Menus.
+ *
+ * Layout:
+ *   depth 1 items → column headings (with optional link)
+ *   depth 2 items → column links
+ *
+ * Alpine.js x-show on .mega-menu + x-data="{ open: false }" on
+ * the parent <li> handle open/close state.
+ *
+ * @package AriasVictoria
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * POSITIONING CONTEXT
+ * The mega menu positions relative to .site-header (sticky = relative).
+ * .nav-item--mega must be position: static so the absolute climb reaches
+ * the header.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.nav-item--mega {
+  position: static !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MEGA MENU PANEL
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu {
+  position:         absolute;
+  top:              100%;           /* flush below the sticky header */
+  left:             0;
+  right:            0;
+  background-color: var(--color-bg-surface);
+  border-top:       1px solid var(--color-border-subtle);
+  border-bottom:    1px solid var(--color-border-default);
+  box-shadow:       var(--shadow-dropdown);
+  z-index:          var(--z-dropdown);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * INNER CONTAINER (constrains to site max-width)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu__inner {
+  max-width:   var(--container-2xl, 1440px);
+  margin:      0 auto;
+  padding:     var(--space-8) var(--space-8);
+}
+
+@media (max-width: 1279px) {
+  .mega-menu__inner {
+    padding: var(--space-6) var(--space-6);
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * COLUMNS GRID
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu__cols {
+  display:               grid;
+  grid-template-columns: repeat( auto-fill, minmax( 140px, 1fr ) );
+  gap:                   var(--space-6) var(--space-10);
+  align-items:           start;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * COLUMN
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu__col {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-3);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * COLUMN HEADING (depth 1)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu__col-heading {
+  display:         block;
+  font-family:     var(--font-display);
+  font-size:       var(--text-xs);
+  font-weight:     var(--weight-black);
+  letter-spacing:  var(--tracking-widest);
+  text-transform:  uppercase;
+  color:           var(--color-text-primary);
+  text-decoration: none;
+  padding-bottom:  var(--space-2-5);
+  border-bottom:   1px solid var(--color-border-subtle);
+  transition:      var(--transition-color);
+  white-space:     nowrap;
+}
+
+/* Headings that are also links */
+a.mega-menu__col-heading:hover {
+  color: var(--color-interactive);
+}
+
+a.mega-menu__col-heading:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius:  var(--radius-xs);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * COLUMN LINKS (depth 2)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu__col-links {
+  list-style:     none;
+  padding:        0;
+  margin:         0;
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-1-5);
+}
+
+.mega-menu__col-item {
+  list-style: none;
+}
+
+.mega-menu__col-link {
+  display:         block;
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     var(--weight-normal);
+  line-height:     var(--leading-snug);
+  color:           var(--color-text-secondary);
+  text-decoration: none;
+  padding:         var(--space-0-5) 0;
+  transition:      var(--transition-color), transform var(--duration-150) var(--ease-out);
+  white-space:     nowrap;
+}
+
+.mega-menu__col-link:hover {
+  color:     var(--color-text-primary);
+  transform: translateX(3px);
+}
+
+.mega-menu__col-link:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius:  var(--radius-xs);
+}
+
+/* Current page link */
+.mega-menu__col-item.is-current .mega-menu__col-link {
+  color:       var(--color-interactive);
+  font-weight: var(--weight-medium);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * ALPINE TRANSITIONS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mega-menu--enter {
+  transition: opacity  var(--duration-200) var(--ease-out),
+              transform var(--duration-200) var(--ease-out);
+}
+.mega-menu--enter-start {
+  opacity:   0;
+  transform: translateY(-6px);
+}
+.mega-menu--enter-end {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+.mega-menu--leave {
+  transition: opacity var(--duration-150) var(--ease-in);
+}
+.mega-menu--leave-start { opacity: 1; }
+.mega-menu--leave-end   { opacity: 0; }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * REDUCED MOTION
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu__col-link:hover {
+    transform: none;
+  }
+  .mega-menu--enter,
+  .mega-menu--leave {
+    transition: none;
+  }
+}

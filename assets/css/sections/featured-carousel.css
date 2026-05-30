@@ -1,0 +1,96 @@
+/**
+ * Aries Victoria — Featured Products Carousel
+ * ──────────────────────────────────────────────
+ * Horizontal Swiper carousel.
+ * Left edge aligns with the container; the right side bleeds out
+ * so the 5th card is partially visible — signalling scrollability.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SECTION
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.featured-carousel {
+  background: var(--color-bg-base);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * HEADER — section heading + "View All" link
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.featured-carousel__header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             var(--space-4);
+  margin-bottom:   var(--space-8);
+}
+
+.featured-carousel__heading {
+  font-size:      var(--text-3xl);
+  font-weight:    var(--weight-black);
+  font-family:    var(--font-heading);
+  letter-spacing: var(--tracking-tighter);
+  color:          var(--color-text-primary);
+  margin:         0;
+}
+
+.featured-carousel__view-all {
+  display:     inline-flex;
+  align-items: center;
+  gap:         var(--space-1-5);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.featured-carousel__view-all .icon {
+  transition: transform var(--duration-150) var(--ease-out);
+}
+
+.featured-carousel__view-all:hover .icon {
+  transform: translateX(3px);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SWIPER CONTAINER
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.featured-carousel__swiper {
+  overflow: hidden;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SLIDES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.featured-carousel__list {
+  list-style:  none;
+  margin:      0;
+  padding:     0;
+  align-items: stretch;
+}
+
+.featured-carousel__slide {
+  height: auto; /* product card controls its own height */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MOBILE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .featured-carousel__header {
+    margin-bottom: var(--space-6);
+  }
+
+  .featured-carousel__heading {
+    font-size: var(--text-2xl);
+  }
+}

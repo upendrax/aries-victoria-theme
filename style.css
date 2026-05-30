@@ -1,0 +1,23 @@
+/*!
+ * Theme Name:         Aries Victoria
+ * Theme URI:          https://one100marketing.com
+ * Description:        Aries Victoria — Premium Activewear WooCommerce Theme. Production-ready, component-based WordPress + WooCommerce theme with full design token system, industry-grade UX, and WCAG 2.1 AA accessibility.
+ * Version:            1.0.0
+ * Author:             One100 Marketing
+ * Author URI:         https://one100marketing.com
+ * Text Domain:        aries-victoria
+ * Domain Path:        /languages
+ * Requires at least:  6.3
+ * Tested up to:       6.7
+ * Requires PHP:       8.1
+ * License:            Proprietary
+ *
+ * WC requires at least: 8.0
+ * WC tested up to:      9.4
+ */
+
+/*
+ * This file serves as the WordPress theme registration header only.
+ * All styles are loaded from assets/css/main.css via wp_enqueue_style().
+ * Do not add styles directly here.
+ */

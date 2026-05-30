@@ -1,0 +1,108 @@
+/**
+ * Aries Victoria — Star Rating Component
+ * ─────────────────────────────────────────
+ * @package AriasVictoria
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * DISPLAY MODE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.star-rating--display {
+  display:     inline-flex;
+  align-items: center;
+  gap:         var(--space-2);
+}
+
+.star-rating__stars {
+  display:     inline-flex;
+  align-items: center;
+  gap:         1px;
+  line-height: 1;
+}
+
+.star {
+  font-style: normal;
+  line-height: 1;
+}
+
+.star--full  { color: var(--primitive-yellow-300); }
+.star--empty { color: var(--primitive-gray-700); }
+
+/* Half star — clip trick */
+.star--half {
+  position:   relative;
+  display:    inline-block;
+  color:      var(--primitive-gray-700);
+}
+
+.star--half .star__fill {
+  position:   absolute;
+  left:       0;
+  top:        0;
+  width:      50%;
+  overflow:   hidden;
+  color:      var(--primitive-yellow-300);
+}
+
+.star--half .star__empty {
+  display: block;
+}
+
+/* Sizes */
+.star-rating--sm .star { font-size: 12px; }
+.star-rating--md .star { font-size: 14px; }
+.star-rating--lg .star { font-size: 18px; }
+
+/* Count */
+.star-rating__count {
+  font-size:   var(--text-xs);
+  color:       var(--color-text-tertiary);
+  font-weight: var(--weight-regular);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * INPUT MODE
+ * Rendered in reverse DOM order (5→1) so CSS ~ sibling selector works.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.star-rating--input {
+  display:         inline-flex;
+  flex-direction:  row-reverse; /* Reverses visual order back to 1→5 */
+  gap:             2px;
+  align-items:     center;
+}
+
+.star-rating__star-label {
+  cursor:      pointer;
+  color:       var(--primitive-gray-700);
+  font-size:   24px;
+  line-height: 1;
+  transition:  color var(--duration-100) var(--ease-standard),
+               transform var(--duration-100) var(--ease-standard);
+}
+
+/* ── Hover: light up hovered star and all stars after it (visually before) */
+.star-rating__star-label:hover,
+.star-rating__star-label:hover ~ .star-rating__star-label {
+  color:     var(--primitive-yellow-300);
+  transform: scale(1.15);
+}
+
+/* ── Selected state: fill checked star and all after it */
+.star-rating__input:checked ~ .star-rating__star-label {
+  color: var(--primitive-yellow-300);
+}
+
+/* ── Focus */
+.star-rating__input:focus-visible + .star-rating__star-label {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius:  2px;
+}
+
+/* Sizes */
+.star-rating--input.star-rating--sm .star-rating__star-label { font-size: 18px; }
+.star-rating--input.star-rating--md .star-rating__star-label { font-size: 24px; }
+.star-rating--input.star-rating--lg .star-rating__star-label { font-size: 32px; }

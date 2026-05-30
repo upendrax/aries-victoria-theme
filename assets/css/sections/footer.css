@@ -1,0 +1,316 @@
+/**
+ * Aries Victoria — Site Footer
+ * ──────────────────────────────
+ * Four-column editorial footer + bottom legal bar.
+ *
+ * @package AriasVictoria
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FOOTER SHELL
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  background-color: var(--footer-bg);
+  color:            var(--footer-text);
+  border-top:       1px solid var(--color-border-default);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MAIN GRID
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.site-footer__main {
+  padding-top:    var(--space-16);
+  padding-bottom: var(--space-12);
+}
+
+.site-footer__grid {
+  display:               grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap:                   var(--space-10);
+  align-items:           start;
+}
+
+@media (max-width: 1023px) {
+  .site-footer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap:                   var(--space-8);
+  }
+}
+
+@media (max-width: 639px) {
+  .site-footer__main {
+    padding-top:    var(--space-10);
+    padding-bottom: var(--space-8);
+  }
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap:                   var(--space-8);
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BRAND COLUMN
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.site-footer__brand {
+  display:       flex;
+  flex-direction: column;
+  gap:           var(--space-5);
+}
+
+/* Logo */
+.footer-logo {
+  display:    inline-block;
+  transition: opacity var(--duration-150) var(--ease-standard);
+}
+
+.footer-logo:hover { opacity: 0.8; }
+
+.footer-logo:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 4px;
+  border-radius:  var(--radius-xs);
+}
+
+.footer-logo .custom-logo {
+  height:    36px;
+  width:     auto;
+  max-width: 160px;
+}
+
+.footer-logo__text {
+  font-family:    var(--font-display);
+  font-size:      var(--text-xl);
+  font-weight:    var(--weight-black);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          var(--footer-text);
+}
+
+/* Tagline */
+.site-footer__tagline {
+  font-family:  var(--font-body);
+  font-size:    var(--text-sm);
+  line-height:  var(--leading-relaxed);
+  color:        var(--footer-text-muted);
+  margin:       0;
+  max-width:    28ch;
+}
+
+/* Social icons */
+.site-footer__social {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-1);
+  flex-wrap:   wrap;
+}
+
+.footer-social-link {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           var(--touch-target);
+  height:          var(--touch-target);
+  color:           var(--footer-text-muted);
+  border-radius:   var(--radius-xs);
+  text-decoration: none;
+  transition:      var(--transition-color), background-color var(--duration-150) var(--ease-standard);
+}
+
+.footer-social-link:hover {
+  color:            var(--footer-text);
+  background-color: var(--primitive-white-a8);
+}
+
+.footer-social-link:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * NAV COLUMNS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.site-footer__col {
+  display:       flex;
+  flex-direction: column;
+  gap:           var(--space-4);
+}
+
+/* Widget area heading (injected by WordPress sidebar) */
+.site-footer__col .widget-title,
+.site-footer__col .widgettitle {
+  font-family:    var(--font-display);
+  font-size:      var(--text-xs);
+  font-weight:    var(--weight-black);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          var(--footer-text);
+  margin:         0 0 var(--space-4);
+}
+
+/* ── Footer nav list ────────────────────────────────── */
+.footer-nav__list,
+.site-footer__col ul {
+  list-style: none;
+  padding:    0;
+  margin:     0;
+  display:    flex;
+  flex-direction: column;
+  gap:        var(--space-2);
+}
+
+.footer-nav__list .menu-item > a,
+.site-footer__col ul li > a {
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     var(--weight-normal);
+  color:           var(--footer-text-muted);
+  text-decoration: none;
+  transition:      var(--transition-color);
+  line-height:     var(--leading-snug);
+  display:         inline-flex;
+  align-items:     center;
+  gap:             var(--space-1-5);
+}
+
+.footer-nav__list .menu-item > a:hover,
+.site-footer__col ul li > a:hover {
+  color: var(--footer-text);
+}
+
+.footer-nav__list .menu-item > a:focus-visible,
+.site-footer__col ul li > a:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius:  var(--radius-xs);
+}
+
+/* Current page */
+.footer-nav__list .current-menu-item > a {
+  color:       var(--footer-text);
+  font-weight: var(--weight-medium);
+}
+
+/* nav label */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+/* Widget area nav label (appears as <nav aria-label="..."> */
+.footer-nav[aria-label]::before {
+  content:        attr(aria-label);
+  font-family:    var(--font-display);
+  font-size:      var(--text-xs);
+  font-weight:    var(--weight-black);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          var(--footer-text);
+  display:        block;
+  margin-bottom:  var(--space-2);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BOTTOM BAR
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.site-footer__bottom {
+  border-top:     1px solid var(--color-border-subtle);
+  padding-top:    var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.site-footer__bottom-inner {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  flex-wrap:       wrap;
+  gap:             var(--space-4);
+}
+
+/* Copyright text */
+.site-footer__copyright {
+  font-family:  var(--font-mono);
+  font-size:    var(--text-xs);
+  color:        var(--footer-text-muted);
+  margin:       0;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Legal nav */
+.footer-legal-nav__list {
+  display:     flex;
+  align-items: center;
+  flex-wrap:   wrap;
+  gap:         var(--space-1) var(--space-5);
+  list-style:  none;
+  padding:     0;
+  margin:      0;
+}
+
+.footer-legal-nav__list .menu-item > a {
+  font-family:     var(--font-mono);
+  font-size:       var(--text-xs);
+  color:           var(--footer-text-muted);
+  text-decoration: none;
+  letter-spacing:  var(--tracking-wide);
+  transition:      var(--transition-color);
+  white-space:     nowrap;
+}
+
+.footer-legal-nav__list .menu-item > a:hover { color: var(--footer-text); }
+
+.footer-legal-nav__list .menu-item > a:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius:  var(--radius-xs);
+}
+
+/* Payment icons */
+.footer-payment-icons {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+  flex-wrap:   wrap;
+}
+
+.footer-payment-icon {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  height:           20px;
+  opacity:          0.5;
+  transition:       opacity var(--duration-150) var(--ease-standard);
+}
+
+.footer-payment-icon:hover { opacity: 0.8; }
+
+.footer-payment-icon .icon {
+  height: 20px;
+  width:  auto;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * RESPONSIVE — bottom bar stacking
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .site-footer__bottom-inner {
+    flex-direction:  column;
+    align-items:     flex-start;
+    gap:             var(--space-3);
+  }
+
+  .footer-payment-icons {
+    order: -1;
+  }
+}

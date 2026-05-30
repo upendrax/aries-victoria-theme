@@ -1,0 +1,167 @@
+/**
+ * Aries Victoria — Announcement Bar
+ * ────────────────────────────────────
+ * @package AriasVictoria
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BAR
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar {
+  background-color: var(--announcement-bg);
+  color:            var(--announcement-text);
+  height:           var(--announcement-height);
+  position:         relative;
+  z-index:          var(--z-sticky);
+}
+
+[x-cloak] { display: none !important; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * INNER LAYOUT
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__inner {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  height:          100%;
+  gap:             var(--space-3);
+  position:        relative;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MESSAGES CONTAINER
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__messages {
+  flex:            1;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  overflow:        hidden;
+  position:        relative;
+  height:          100%;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MESSAGE ITEM
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__item {
+  position:        absolute;
+  inset:           0;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  opacity:         0;
+  transition:      opacity var(--duration-300) var(--ease-standard);
+  pointer-events:  none;
+}
+
+.announcement-bar__item.is-active {
+  opacity:        1;
+  pointer-events: auto;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * TEXT + LINK
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__text,
+.announcement-bar__link {
+  font-family:    var(--font-mono);
+  font-size:      var(--announcement-font-size);
+  font-weight:    var(--announcement-font-weight);
+  letter-spacing: var(--announcement-letter-spacing);
+  text-transform: uppercase;
+  color:          var(--announcement-text);
+  white-space:    nowrap;
+  overflow:       hidden;
+  text-overflow:  ellipsis;
+  max-width:      100%;
+  text-align:     center;
+}
+
+.announcement-bar__link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition:      opacity var(--duration-150) var(--ease-standard);
+}
+
+.announcement-bar__link:hover {
+  opacity: 0.75;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * NAV ARROWS (rotating mode)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__nav {
+  flex-shrink: 0;
+  color:       var(--announcement-text);
+  opacity:     0.5;
+  padding:     var(--space-1);
+  border-radius: var(--radius-xs);
+  transition:  opacity var(--duration-150) var(--ease-standard);
+  min-width:   var(--touch-target);
+  min-height:  var(--announcement-height);
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-bar__nav:hover {
+  opacity: 1;
+}
+
+.announcement-bar__nav:focus-visible {
+  outline:        2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * CLOSE BUTTON
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.announcement-bar__close {
+  position:    absolute;
+  right:       var(--space-4);
+  top:         50%;
+  transform:   translateY(-50%);
+  color:       var(--announcement-text);
+  opacity:     0.5;
+  padding:     var(--space-1);
+  border-radius: var(--radius-xs);
+  min-width:   var(--touch-target);
+  min-height:  var(--touch-target);
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  transition:  opacity var(--duration-150) var(--ease-standard);
+}
+
+.announcement-bar__close:hover {
+  opacity: 1;
+}
+
+.announcement-bar__close:focus-visible {
+  outline:        2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * RESPONSIVE — hide nav arrows on mobile
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .announcement-bar__nav   { display: none; }
+  .announcement-bar__close { right: var(--space-2); }
+
+  .announcement-bar__text,
+  .announcement-bar__link {
+    font-size: 10px;
+    max-width: calc(100% - var(--space-10));
+  }
+}

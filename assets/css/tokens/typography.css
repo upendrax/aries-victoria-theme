@@ -1,0 +1,182 @@
+/**
+ * Aries Victoria — Typography Tokens
+ * ─────────────────────────────────────
+ * Font families, size scale, line heights,
+ * letter spacing, font weights, and
+ * pre-composed text style tokens.
+ *
+ * @package AriasVictoria
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FONT FAMILIES
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /**
+   * Display / Heading — Impact-weight, high contrast.
+   * Used for hero headlines, section titles, product names.
+   * Archivo Black loaded via Google Fonts (enqueued in functions.php).
+   */
+  --font-display:       'Archivo Black', Impact, 'Helvetica Neue', Arial, sans-serif;
+
+  /**
+   * Heading — same family as display for consistency.
+   * Alias kept separate so it can diverge independently later.
+   */
+  --font-heading:       'Archivo Black', Impact, 'Helvetica Neue', Arial, sans-serif;
+
+  /**
+   * Body — system font stack. Fast, no extra request.
+   * Used for paragraphs, descriptions, form labels, UI copy.
+   */
+  --font-body:          -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
+                        Arial, sans-serif;
+
+  /**
+   * Monospace — UI labels, tags, technical copy.
+   * Used for status badges, SKUs, measurement labels,
+   * announcement bar text, tracking numbers.
+   */
+  --font-mono:          ui-monospace, 'Cascadia Code', 'SF Mono', 'Fira Code',
+                        'Consolas', monospace;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FONT SIZE SCALE
+   * Base: 16px | Modular scale ratio ≈ 1.25
+   * Values are absolute px for predictability in a theme context.
+   * ───────────────────────────────────────────────────────────────────────── */
+  --text-2xs:           10px;   /*  10px — micro labels, legal footnotes     */
+  --text-xs:            12px;   /*  12px — captions, badges, metadata        */
+  --text-sm:            13px;   /*  13px — nav items, small UI text          */
+  --text-base:          14px;   /*  14px — body copy, form labels            */
+  --text-md:            16px;   /*  16px — comfortable body, large labels    */
+  --text-lg:            18px;   /*  18px — large body, intro paragraphs      */
+  --text-xl:            20px;   /*  20px — subheadings, featured text        */
+  --text-2xl:           24px;   /*  24px — small section headings            */
+  --text-3xl:           30px;   /*  30px — section headings                  */
+  --text-4xl:           36px;   /*  36px — page subheadings                  */
+  --text-5xl:           48px;   /*  48px — page headings                     */
+  --text-6xl:           60px;   /*  60px — large page headings               */
+  --text-7xl:           72px;   /*  72px — hero headlines                    */
+  --text-8xl:           96px;   /*  96px — display headlines                 */
+  --text-9xl:           128px;  /* 128px — oversized display / impact type   */
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * LINE HEIGHTS
+   * ───────────────────────────────────────────────────────────────────────── */
+  --leading-none:       1;         /* Tight impact type — no extra space      */
+  --leading-tightest:   1.05;      /* Display/hero headlines                  */
+  --leading-tight:      1.15;      /* Subheadings                             */
+  --leading-snug:       1.3;       /* Card titles, product names              */
+  --leading-normal:     1.5;       /* Body copy default                       */
+  --leading-relaxed:    1.65;      /* Long-form description text              */
+  --leading-loose:      2;         /* Spaced-out labels, airy layouts         */
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * LETTER SPACING (TRACKING)
+   * ───────────────────────────────────────────────────────────────────────── */
+  --tracking-tightest:  -0.04em;   /* Display type — very tight              */
+  --tracking-tighter:   -0.02em;   /* Large headings                         */
+  --tracking-tight:     -0.01em;   /* Subheadings                            */
+  --tracking-normal:     0;        /* Body copy                              */
+  --tracking-wide:       0.04em;   /* UI labels                              */
+  --tracking-wider:      0.08em;   /* Buttons, form labels                   */
+  --tracking-widest:     0.12em;   /* Nav items, badges, caps labels         */
+  --tracking-ultra:      0.20em;   /* Announcement bar, micro mono labels    */
+  --tracking-extreme:    0.32em;   /* Hero sub-labels, taglines              */
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FONT WEIGHTS
+   * ───────────────────────────────────────────────────────────────────────── */
+  --weight-regular:     400;
+  --weight-medium:      500;
+  --weight-semibold:    600;
+  --weight-bold:        700;
+  --weight-extrabold:   800;
+  --weight-black:       900;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * PRE-COMPOSED TEXT STYLES
+   * Shorthand multi-property aliases for common text patterns.
+   * Use with custom properties in component CSS to stay DRY.
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /* --- Display / Hero --- */
+  --type-display-size:        var(--text-8xl);
+  --type-display-weight:      var(--weight-black);
+  --type-display-leading:     var(--leading-tightest);
+  --type-display-tracking:    var(--tracking-tightest);
+  --type-display-family:      var(--font-display);
+  --type-display-transform:   uppercase;
+
+  /* --- Section Heading --- */
+  --type-heading-size:        var(--text-5xl);
+  --type-heading-weight:      var(--weight-black);
+  --type-heading-leading:     var(--leading-tight);
+  --type-heading-tracking:    var(--tracking-tighter);
+  --type-heading-family:      var(--font-heading);
+  --type-heading-transform:   none;
+
+  /* --- Subheading --- */
+  --type-subheading-size:     var(--text-2xl);
+  --type-subheading-weight:   var(--weight-black);
+  --type-subheading-leading:  var(--leading-snug);
+  --type-subheading-tracking: var(--tracking-tight);
+  --type-subheading-family:   var(--font-heading);
+
+  /* --- Body Large --- */
+  --type-body-lg-size:        var(--text-lg);
+  --type-body-lg-weight:      var(--weight-regular);
+  --type-body-lg-leading:     var(--leading-relaxed);
+  --type-body-lg-tracking:    var(--tracking-normal);
+  --type-body-lg-family:      var(--font-body);
+
+  /* --- Body Default --- */
+  --type-body-size:           var(--text-base);
+  --type-body-weight:         var(--weight-regular);
+  --type-body-leading:        var(--leading-normal);
+  --type-body-tracking:       var(--tracking-normal);
+  --type-body-family:         var(--font-body);
+
+  /* --- Body Small --- */
+  --type-body-sm-size:        var(--text-xs);
+  --type-body-sm-weight:      var(--weight-regular);
+  --type-body-sm-leading:     var(--leading-normal);
+  --type-body-sm-family:      var(--font-body);
+
+  /* --- Label / UI --- */
+  --type-label-size:          var(--text-xs);
+  --type-label-weight:        var(--weight-semibold);
+  --type-label-leading:       var(--leading-none);
+  --type-label-tracking:      var(--tracking-widest);
+  --type-label-family:        var(--font-mono);
+  --type-label-transform:     uppercase;
+
+  /* --- Button --- */
+  --type-btn-size:            var(--text-base);
+  --type-btn-weight:          var(--weight-bold);
+  --type-btn-leading:         var(--leading-none);
+  --type-btn-tracking:        var(--tracking-wider);
+  --type-btn-family:          var(--font-body);
+  --type-btn-transform:       uppercase;
+
+  /* --- Price --- */
+  --type-price-size:          var(--text-base);
+  --type-price-weight:        var(--weight-semibold);
+  --type-price-family:        var(--font-body);
+
+  /* --- Caption / Meta --- */
+  --type-caption-size:        var(--text-2xs);
+  --type-caption-weight:      var(--weight-regular);
+  --type-caption-leading:     var(--leading-normal);
+  --type-caption-tracking:    var(--tracking-wide);
+  --type-caption-family:      var(--font-body);
+
+}

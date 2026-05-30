@@ -1,0 +1,303 @@
+/**
+ * Aries Victoria — Button Component
+ * ────────────────────────────────────
+ * All variants, sizes, and states.
+ * Uses semantic + component tokens exclusively.
+ *
+ * Variants: primary, secondary, accent, ghost, danger
+ * Sizes:    sm, md, lg, xl
+ * States:   default, hover, focus, active, loading, disabled
+ * Mods:     icon-only, full-width
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BASE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn {
+  /* Layout */
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--space-2);
+  white-space:     nowrap;
+  position:        relative;
+  overflow:        hidden;
+
+  /* Typography */
+  font-family:      var(--font-body);
+  font-size:        var(--btn-font-size-md);
+  font-weight:      var(--btn-font-weight);
+  letter-spacing:   var(--btn-letter-spacing);
+  text-transform:   var(--btn-text-transform);
+  text-decoration:  none;
+  line-height:      var(--leading-none);
+
+  /* Geometry */
+  border-radius:    var(--btn-radius);
+  border:           1px solid transparent;
+  padding:          var(--btn-padding-y-md) var(--btn-padding-x-md);
+  min-height:       var(--btn-height-md);
+
+  /* Behaviour */
+  cursor:           pointer;
+  user-select:      none;
+  -webkit-tap-highlight-color: transparent;
+  transition:       var(--transition-base);
+
+  /* Ensure min touch target */
+  min-width:        var(--touch-target);
+}
+
+/* Remove default anchor underline */
+a.btn {
+  text-decoration: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * VARIANTS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Primary ─────────────────────────────────────────── */
+.btn--primary {
+  background-color: var(--btn-primary-bg);
+  color:            var(--btn-primary-text);
+  border-color:     var(--btn-primary-border);
+}
+
+.btn--primary:hover:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-primary-bg-hover);
+}
+
+.btn--primary:active:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-primary-bg-active);
+  transform: translateY(1px);
+}
+
+
+/* ── Secondary ───────────────────────────────────────── */
+.btn--secondary {
+  background-color: var(--btn-secondary-bg);
+  color:            var(--btn-secondary-text);
+  border-color:     var(--btn-secondary-border);
+}
+
+.btn--secondary:hover:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-secondary-bg-hover);
+  border-color:     var(--color-border-strong);
+}
+
+.btn--secondary:active:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-secondary-bg-active);
+  transform: translateY(1px);
+}
+
+
+/* ── Accent (Blue) ───────────────────────────────────── */
+.btn--accent {
+  background-color: var(--btn-accent-bg);
+  color:            var(--btn-accent-text);
+  border-color:     var(--btn-accent-border);
+}
+
+.btn--accent:hover:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-accent-bg-hover);
+}
+
+.btn--accent:active:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-accent-bg-active);
+  transform: translateY(1px);
+}
+
+
+/* ── Ghost ───────────────────────────────────────────── */
+.btn--ghost {
+  background-color: var(--btn-ghost-bg);
+  color:            var(--btn-ghost-text);
+  border-color:     transparent;
+}
+
+.btn--ghost:hover:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-ghost-bg-hover);
+}
+
+.btn--ghost:active:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-ghost-bg-active);
+}
+
+
+/* ── Danger ──────────────────────────────────────────── */
+.btn--danger {
+  background-color: var(--btn-danger-bg);
+  color:            var(--btn-danger-text);
+  border-color:     var(--btn-danger-border);
+}
+
+.btn--danger:hover:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  background-color: var(--btn-danger-bg-hover);
+}
+
+.btn--danger:active:not(:disabled):not([aria-disabled='true']):not(.is-loading) {
+  transform: translateY(1px);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SIZES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn--sm {
+  font-size:  var(--btn-font-size-sm);
+  padding:    var(--btn-padding-y-sm) var(--btn-padding-x-sm);
+  min-height: var(--btn-height-sm);
+  gap:        var(--space-1-5);
+}
+
+.btn--md {
+  font-size:  var(--btn-font-size-md);
+  padding:    var(--btn-padding-y-md) var(--btn-padding-x-md);
+  min-height: var(--btn-height-md);
+}
+
+.btn--lg {
+  font-size:  var(--btn-font-size-lg);
+  padding:    var(--btn-padding-y-lg) var(--btn-padding-x-lg);
+  min-height: var(--btn-height-lg);
+}
+
+.btn--xl {
+  font-size:  var(--btn-font-size-xl);
+  padding:    var(--btn-padding-y-xl) var(--btn-padding-x-xl);
+  min-height: var(--btn-height-xl);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FOCUS STATE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn:focus-visible {
+  outline:        none;
+  box-shadow:     var(--shadow-btn-focus);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * DISABLED STATE
+ * Applied via :disabled attribute or [aria-disabled="true"] for <a> tags.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn:disabled,
+.btn[aria-disabled='true']:not(.is-loading) {
+  background-color: var(--btn-disabled-bg);
+  color:            var(--btn-disabled-text);
+  border-color:     var(--btn-disabled-border);
+  cursor:           not-allowed;
+  pointer-events:   none;
+}
+
+/* <a> buttons can't use :disabled — use aria-disabled + pointer-events */
+a.btn[aria-disabled='true'] {
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * LOADING STATE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn.is-loading {
+  cursor:         wait;
+  pointer-events: none;
+}
+
+/* Hide label and icons; show spinner */
+.btn.is-loading .btn__label,
+.btn.is-loading .btn__icon {
+  opacity: 0;
+}
+
+.btn.is-loading .btn__spinner {
+  opacity:  1;
+  position: absolute;
+  inset:    0;
+  display:  flex;
+  align-items:     center;
+  justify-content: center;
+}
+
+/* Spinner hidden by default */
+.btn__spinner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * ICON-ONLY
+ * Square button — label is visually hidden but accessible.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn--icon-only {
+  padding:   0;
+  gap:       0;
+}
+
+.btn--icon-only.btn--sm  { width: var(--btn-height-sm);  }
+.btn--icon-only.btn--md  { width: var(--btn-height-md);  }
+.btn--icon-only.btn--lg  { width: var(--btn-height-lg);  }
+.btn--icon-only.btn--xl  { width: var(--btn-height-xl);  }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FULL WIDTH
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn--full {
+  width:           100%;
+  justify-content: center;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * ICONS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn__icon {
+  flex-shrink: 0;
+  width:       var(--icon-md);
+  height:      var(--icon-md);
+  display:     block;
+  transition:  var(--transition-transform);
+}
+
+.btn--sm .btn__icon {
+  width:  var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.btn--lg .btn__icon,
+.btn--xl .btn__icon {
+  width:  var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BUTTON GROUP
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.btn-group {
+  display:  flex;
+  gap:      var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-group--stretch .btn {
+  flex: 1;
+}

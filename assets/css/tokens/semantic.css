@@ -1,0 +1,442 @@
+/**
+ * Aries Victoria — Semantic Design Tokens
+ * ─────────────────────────────────────────
+ * These tokens assign PURPOSE and CONTEXT to primitive values.
+ * Every component, layout, and utility in this theme references
+ * semantic tokens — never raw primitives or hex values directly.
+ *
+ * Architecture:
+ *   Primitive → Semantic → Component token → Usage in CSS
+ *
+ * Theme: Light — clean white/gray surfaces with black typography.
+ *
+ * @package AriasVictoria
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * BACKGROUND
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** The root page background. Applied to <body>. */
+  --color-bg-base:            var(--primitive-white);
+
+  /** Cards, panels, sidebar surfaces — one step above base. */
+  --color-bg-surface:         var(--primitive-gray-50);
+
+  /** Hover surfaces, nested panels — two steps above base. */
+  --color-bg-elevated:        var(--primitive-gray-100);
+
+  /** Subtle fills — used in table rows, code blocks, inline highlights. */
+  --color-bg-subtle:          var(--primitive-black-a4);
+
+  /** Hover fill for non-interactive areas. */
+  --color-bg-hover:           var(--primitive-black-a4);
+
+  /** Active/pressed fill. */
+  --color-bg-active:          var(--primitive-black-a8);
+
+  /** Modal, drawer, and lightbox backdrop scrim. */
+  --color-bg-overlay:         var(--primitive-black-a60);
+
+  /** Inverse surface — dark background for contrast sections. */
+  --color-bg-inverse:         var(--primitive-black);
+
+  /** Skeleton loader base color. */
+  --color-bg-skeleton:        var(--primitive-gray-100);
+
+  /** Skeleton loader shimmer highlight. */
+  --color-bg-skeleton-shine:  var(--primitive-gray-50);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * TEXT
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Headings, body copy, high-emphasis labels. */
+  --color-text-primary:       var(--primitive-gray-900);
+
+  /** Supporting text, descriptions, secondary labels. */
+  --color-text-secondary:     var(--primitive-gray-700);
+
+  /** Captions, metadata, tertiary UI labels. */
+  --color-text-tertiary:      var(--primitive-gray-600);
+
+  /** Placeholder text in inputs. */
+  --color-text-placeholder:   var(--primitive-gray-400);
+
+  /** Disabled text — form labels, muted options. */
+  --color-text-disabled:      var(--primitive-gray-300);
+
+  /** Text on inverse/dark surfaces. */
+  --color-text-inverse:       var(--primitive-white);
+
+  /** Text placed directly on accent/colored backgrounds. */
+  --color-text-on-accent:     var(--primitive-white);
+
+  /** Inline links — default state. */
+  --color-text-link:          var(--primitive-blue-600);
+
+  /** Inline links — hover state. */
+  --color-text-link-hover:    var(--primitive-blue-700);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * BORDER
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Hairline dividers — barely visible. */
+  --color-border-subtle:      var(--primitive-black-a8);
+
+  /** Default border for cards, inputs, containers. */
+  --color-border-default:     var(--primitive-black-a12);
+
+  /** Emphasized borders — selected states, strong dividers. */
+  --color-border-strong:      var(--primitive-black-a24);
+
+  /** Keyboard focus ring. Always visible — never suppressed. */
+  --color-border-focus:       var(--primitive-blue-600);
+
+  /** Error state border on inputs. */
+  --color-border-error:       var(--primitive-red-600);
+
+  /** Success state border on inputs. */
+  --color-border-success:     var(--primitive-green-600);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * INTERACTIVE — PRIMARY ACTION (Blue)
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-interactive:              var(--primitive-blue-600);
+  --color-interactive-hover:        var(--primitive-blue-700);
+  --color-interactive-active:       var(--primitive-blue-800);
+  --color-interactive-subtle:       var(--primitive-blue-a12);
+  --color-interactive-subtle-hover: var(--primitive-blue-a16);
+  --color-interactive-text:         var(--primitive-white);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FEEDBACK — ERROR
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-error:              var(--primitive-red-600);
+  --color-error-hover:        var(--primitive-red-700);
+  --color-error-subtle:       var(--primitive-red-a8);
+  --color-error-text:         var(--primitive-white);
+  --color-error-border:       var(--primitive-red-600);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FEEDBACK — SUCCESS
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-success:            var(--primitive-green-600);
+  --color-success-hover:      var(--primitive-green-700);
+  --color-success-subtle:     var(--primitive-green-a8);
+  --color-success-text:       var(--primitive-white);
+  --color-success-border:     var(--primitive-green-600);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FEEDBACK — WARNING
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-warning:            var(--primitive-yellow-300);
+  --color-warning-hover:      var(--primitive-yellow-400);
+  --color-warning-subtle:     var(--primitive-yellow-a8);
+  --color-warning-text:       var(--primitive-black);
+  --color-warning-border:     var(--primitive-yellow-300);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * FEEDBACK — INFO
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-info:               var(--primitive-blue-600);
+  --color-info-subtle:        var(--primitive-blue-a8);
+  --color-info-text:          var(--primitive-white);
+  --color-info-border:        var(--primitive-blue-600);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — BUTTON
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /* Primary — black fill on light theme */
+  --btn-primary-bg:           var(--primitive-black);
+  --btn-primary-text:         var(--primitive-white);
+  --btn-primary-bg-hover:     var(--primitive-gray-900);
+  --btn-primary-bg-active:    var(--primitive-gray-800);
+  --btn-primary-border:       transparent;
+
+  /* Secondary — outlined */
+  --btn-secondary-bg:         transparent;
+  --btn-secondary-text:       var(--primitive-gray-900);
+  --btn-secondary-border:     var(--color-border-strong);
+  --btn-secondary-bg-hover:   var(--primitive-black-a4);
+  --btn-secondary-bg-active:  var(--primitive-black-a8);
+
+  /* Accent — blue CTA */
+  --btn-accent-bg:            var(--primitive-blue-600);
+  --btn-accent-text:          var(--primitive-white);
+  --btn-accent-bg-hover:      var(--primitive-blue-700);
+  --btn-accent-bg-active:     var(--primitive-blue-800);
+  --btn-accent-border:        transparent;
+
+  /* Ghost — no border, no background */
+  --btn-ghost-bg:             transparent;
+  --btn-ghost-text:           var(--primitive-gray-900);
+  --btn-ghost-bg-hover:       var(--primitive-black-a4);
+  --btn-ghost-bg-active:      var(--primitive-black-a8);
+
+  /* Danger — destructive actions */
+  --btn-danger-bg:            var(--primitive-red-600);
+  --btn-danger-text:          var(--primitive-white);
+  --btn-danger-bg-hover:      var(--primitive-red-700);
+  --btn-danger-border:        transparent;
+
+  /* Disabled — all variants */
+  --btn-disabled-bg:          var(--primitive-gray-100);
+  --btn-disabled-text:        var(--primitive-gray-400);
+  --btn-disabled-border:      transparent;
+  --btn-disabled-opacity:     1;
+
+  /* Geometry */
+  --btn-radius:               0px;
+  --btn-font-weight:          700;
+  --btn-letter-spacing:       0.08em;
+  --btn-text-transform:       uppercase;
+
+  /* Sizing — sm */
+  --btn-height-sm:            36px;
+  --btn-padding-y-sm:         8px;
+  --btn-padding-x-sm:         16px;
+  --btn-font-size-sm:         12px;
+
+  /* Sizing — md (default) */
+  --btn-height-md:            48px;
+  --btn-padding-y-md:         12px;
+  --btn-padding-x-md:         24px;
+  --btn-font-size-md:         14px;
+
+  /* Sizing — lg */
+  --btn-height-lg:            56px;
+  --btn-padding-y-lg:         16px;
+  --btn-padding-x-lg:         40px;
+  --btn-font-size-lg:         14px;
+
+  /* Sizing — xl */
+  --btn-height-xl:            64px;
+  --btn-padding-y-xl:         20px;
+  --btn-padding-x-xl:         48px;
+  --btn-font-size-xl:         16px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — INPUT / FORM FIELDS
+   * ───────────────────────────────────────────────────────────────────────── */
+  --input-bg:                 var(--primitive-white);
+  --input-bg-focus:           var(--primitive-white);
+  --input-text:               var(--primitive-gray-900);
+  --input-placeholder:        var(--primitive-gray-400);
+  --input-border:             var(--color-border-default);
+  --input-border-hover:       var(--color-border-strong);
+  --input-border-focus:       var(--primitive-blue-600);
+  --input-border-error:       var(--primitive-red-600);
+  --input-border-success:     var(--primitive-green-600);
+  --input-border-disabled:    var(--color-border-subtle);
+  --input-text-disabled:      var(--primitive-gray-400);
+  --input-bg-disabled:        var(--primitive-gray-50);
+  --input-radius:             0px;
+  --input-height:             48px;
+  --input-padding-y:          12px;
+  --input-padding-x:          16px;
+  --input-font-size:          14px;
+  --input-label-size:         12px;
+  --input-label-weight:       600;
+  --input-label-spacing:      0.06em;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — CARD
+   * ───────────────────────────────────────────────────────────────────────── */
+  --card-bg:                  var(--primitive-white);
+  --card-bg-hover:            var(--primitive-gray-50);
+  --card-border:              var(--color-border-subtle);
+  --card-border-hover:        var(--color-border-default);
+  --card-radius:              0px;
+  --card-padding:             var(--space-6, 24px);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — BADGE
+   * ───────────────────────────────────────────────────────────────────────── */
+  --badge-radius:             0px;
+  --badge-font-size:          10px;
+  --badge-font-weight:        700;
+  --badge-letter-spacing:     0.1em;
+  --badge-text-transform:     uppercase;
+  --badge-padding-y:          4px;
+  --badge-padding-x:          8px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — HEADER / NAV
+   * ───────────────────────────────────────────────────────────────────────── */
+  --header-bg:                var(--primitive-white);
+  --header-bg-scrolled:       rgba(255, 255, 255, 0.92);
+  --header-border:            var(--color-border-subtle);
+  --header-height:            72px;
+  --header-height-mobile:     60px;
+  --header-text:              var(--primitive-gray-900);
+  --header-backdrop:          blur(12px);
+
+  --nav-item-text:            var(--primitive-gray-700);
+  --nav-item-text-hover:      var(--primitive-gray-900);
+  --nav-item-text-active:     var(--primitive-gray-900);
+  --nav-item-font-size:       13px;
+  --nav-item-font-weight:     600;
+  --nav-item-letter-spacing:  0.08em;
+  --nav-item-text-transform:  uppercase;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — ANNOUNCEMENT BAR
+   * ───────────────────────────────────────────────────────────────────────── */
+  --announcement-bg:          var(--primitive-black);
+  --announcement-text:        var(--primitive-white);
+  --announcement-height:      40px;
+  --announcement-font-size:   12px;
+  --announcement-font-weight: 600;
+  --announcement-letter-spacing: 0.06em;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — PRODUCT CARD
+   * ───────────────────────────────────────────────────────────────────────── */
+  --product-card-bg:              var(--primitive-white);
+  --product-card-img-bg:          var(--primitive-gray-50);
+  --product-card-img-radius:      0px;
+  --product-card-title-size:      14px;
+  --product-card-title-weight:    700;
+  --product-card-title-spacing:   0.04em;
+  --product-card-price-size:      14px;
+  --product-card-price-weight:    400;
+  --product-card-gap:             var(--space-3, 12px);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — DRAWER (Cart, Mobile Menu, Filters)
+   * ───────────────────────────────────────────────────────────────────────── */
+  --drawer-bg:                var(--primitive-white);
+  --drawer-border:            var(--color-border-default);
+  --drawer-width:             420px;
+  --drawer-width-sm:          100vw;
+  --drawer-padding:           var(--space-6, 24px);
+  --drawer-header-height:     64px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — MODAL
+   * ───────────────────────────────────────────────────────────────────────── */
+  --modal-bg:                 var(--primitive-white);
+  --modal-border:             var(--color-border-default);
+  --modal-radius:             0px;
+  --modal-padding:            var(--space-8, 32px);
+  --modal-max-width:          560px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — TOOLTIP
+   * ───────────────────────────────────────────────────────────────────────── */
+  --tooltip-bg:               var(--primitive-gray-900);
+  --tooltip-text:             var(--primitive-white);
+  --tooltip-border:           var(--color-border-default);
+  --tooltip-radius:           4px;
+  --tooltip-padding-y:        6px;
+  --tooltip-padding-x:        10px;
+  --tooltip-font-size:        12px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — TOAST / NOTIFICATION
+   * ───────────────────────────────────────────────────────────────────────── */
+  --toast-bg:                 var(--primitive-white);
+  --toast-border:             var(--color-border-default);
+  --toast-radius:             0px;
+  --toast-padding:            var(--space-4, 16px) var(--space-5, 20px);
+  --toast-font-size:          14px;
+  --toast-min-width:          280px;
+  --toast-max-width:          380px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — PROGRESS BAR
+   * ───────────────────────────────────────────────────────────────────────── */
+  --progress-bg:              var(--primitive-gray-100);
+  --progress-fill:            var(--primitive-green-600);
+  --progress-height:          4px;
+  --progress-radius:          0px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — TABS
+   * ───────────────────────────────────────────────────────────────────────── */
+  --tabs-border:              var(--color-border-subtle);
+  --tab-text:                 var(--primitive-gray-600);
+  --tab-text-hover:           var(--primitive-gray-900);
+  --tab-text-active:          var(--primitive-gray-900);
+  --tab-indicator:            var(--primitive-gray-900);
+  --tab-font-size:            13px;
+  --tab-font-weight:          600;
+  --tab-letter-spacing:       0.06em;
+  --tab-text-transform:       uppercase;
+  --tab-padding-y:            12px;
+  --tab-padding-x:            0;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — ACCORDION
+   * ───────────────────────────────────────────────────────────────────────── */
+  --accordion-border:         var(--color-border-subtle);
+  --accordion-trigger-text:   var(--primitive-gray-900);
+  --accordion-trigger-size:   14px;
+  --accordion-trigger-weight: 600;
+  --accordion-trigger-spacing:0.04em;
+  --accordion-content-text:   var(--primitive-gray-700);
+  --accordion-content-size:   14px;
+  --accordion-padding-y:      16px;
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — SWATCHES (Size + Color/Image)
+   * ───────────────────────────────────────────────────────────────────────── */
+  --swatch-size-sm:           36px;
+  --swatch-size-img:          56px;
+  --swatch-border:            var(--color-border-default);
+  --swatch-border-hover:      var(--color-border-strong);
+  --swatch-border-selected:   var(--primitive-black);
+  --swatch-border-width:      1px;
+  --swatch-border-width-selected: 2px;
+  --swatch-radius:            0px;
+  --swatch-font-size:         12px;
+  --swatch-font-weight:       600;
+  --swatch-text:              var(--primitive-gray-700);
+  --swatch-text-hover:        var(--primitive-gray-900);
+  --swatch-text-selected:     var(--primitive-gray-900);
+  --swatch-text-disabled:     var(--primitive-gray-300);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * COMPONENT — FOOTER
+   * Keep footer dark for contrast — intentional brand decision.
+   * ───────────────────────────────────────────────────────────────────────── */
+  --footer-bg:                var(--primitive-gray-900);
+  --footer-border:            var(--color-border-subtle);
+  --footer-text:              var(--primitive-gray-400);
+  --footer-text-hover:        var(--primitive-white);
+  --footer-heading-text:      var(--primitive-white);
+  --footer-heading-size:      11px;
+  --footer-heading-weight:    700;
+  --footer-heading-spacing:   0.12em;
+  --footer-heading-transform: uppercase;
+  --footer-link-size:         14px;
+
+}

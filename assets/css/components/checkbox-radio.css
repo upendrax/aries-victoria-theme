@@ -1,0 +1,205 @@
+/**
+ * Aries Victoria — Checkbox & Radio Components
+ * ──────────────────────────────────────────────
+ * Custom-styled checkboxes and radio buttons.
+ * Native inputs are visually hidden (sr-only),
+ * custom indicators handle all visual states.
+ *
+ * States: unchecked, checked, indeterminate (checkbox),
+ *         hover, focus, disabled
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SHARED — LABEL WRAPPER
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.checkbox-label,
+.radio-label {
+  display:     inline-flex;
+  align-items: flex-start;
+  gap:         var(--space-3);
+  cursor:      pointer;
+  user-select: none;
+  line-height: var(--leading-snug);
+}
+
+.checkbox-label__text,
+.radio-label__text {
+  font-size:   var(--text-base);
+  color:       var(--color-text-secondary);
+  padding-top: 1px; /* Optical vertical alignment with indicator */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SHARED — INDICATOR BASE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.checkbox-indicator,
+.radio-indicator {
+  flex-shrink:      0;
+  width:            18px;
+  height:           18px;
+  border:           1.5px solid var(--color-border-strong);
+  background-color: var(--input-bg);
+  transition:       var(--transition-color);
+  margin-top:       2px; /* Optical alignment */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * CHECKBOX
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.checkbox-indicator {
+  border-radius: var(--radius-xs);
+  position:      relative;
+}
+
+/* Checkmark — hidden by default */
+.checkbox-indicator::after {
+  content:     '';
+  position:    absolute;
+  display:     none;
+  left:        4px;
+  top:         1px;
+  width:       6px;
+  height:      10px;
+  border:      2px solid var(--color-text-inverse);
+  border-top:  none;
+  border-left: none;
+  transform:   rotate(45deg);
+}
+
+/* Indeterminate dash */
+.checkbox-indicator::before {
+  content:    '';
+  position:   absolute;
+  display:    none;
+  left:       3px;
+  top:        50%;
+  width:      10px;
+  height:     2px;
+  transform:  translateY(-50%);
+  background-color: var(--color-text-inverse);
+}
+
+/* ── Hover ────────────────────────────────────────── */
+.checkbox-label:hover .checkbox-indicator {
+  border-color: var(--color-interactive);
+}
+
+/* ── Focus ────────────────────────────────────────── */
+.checkbox-input:focus-visible ~ .checkbox-indicator {
+  border-color: var(--color-interactive);
+  box-shadow:   var(--shadow-input-focus);
+  outline:      none;
+}
+
+/* ── Checked ──────────────────────────────────────── */
+.checkbox-input:checked ~ .checkbox-indicator {
+  background-color: var(--color-interactive);
+  border-color:     var(--color-interactive);
+}
+
+.checkbox-input:checked ~ .checkbox-indicator::after {
+  display: block;
+}
+
+/* ── Indeterminate ────────────────────────────────── */
+.checkbox-group--indeterminate .checkbox-indicator {
+  background-color: var(--color-interactive);
+  border-color:     var(--color-interactive);
+}
+
+.checkbox-group--indeterminate .checkbox-indicator::before {
+  display: block;
+}
+
+.checkbox-group--indeterminate .checkbox-indicator::after {
+  display: none;
+}
+
+/* ── Disabled ─────────────────────────────────────── */
+.checkbox-input:disabled ~ .checkbox-indicator,
+.checkbox-group--disabled .checkbox-indicator {
+  border-color:     var(--color-border-subtle);
+  background-color: var(--color-bg-subtle);
+  cursor:           not-allowed;
+}
+
+.checkbox-group--disabled .checkbox-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * RADIO
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.radio-indicator {
+  border-radius: var(--radius-full);
+  position:      relative;
+}
+
+/* Inner dot — hidden by default */
+.radio-indicator::after {
+  content:       '';
+  position:      absolute;
+  display:       none;
+  top:           50%;
+  left:          50%;
+  width:         8px;
+  height:        8px;
+  transform:     translate(-50%, -50%);
+  border-radius: var(--radius-full);
+  background-color: var(--color-text-inverse);
+}
+
+/* ── Hover ────────────────────────────────────────── */
+.radio-label:hover .radio-indicator {
+  border-color: var(--color-interactive);
+}
+
+/* ── Focus ────────────────────────────────────────── */
+.radio-input:focus-visible ~ .radio-indicator {
+  border-color: var(--color-interactive);
+  box-shadow:   var(--shadow-input-focus);
+  outline:      none;
+}
+
+/* ── Selected ─────────────────────────────────────── */
+.radio-input:checked ~ .radio-indicator {
+  background-color: var(--color-interactive);
+  border-color:     var(--color-interactive);
+}
+
+.radio-input:checked ~ .radio-indicator::after {
+  display: block;
+}
+
+/* ── Disabled ─────────────────────────────────────── */
+.radio-input:disabled ~ .radio-indicator,
+.radio-group--disabled .radio-indicator {
+  border-color:     var(--color-border-subtle);
+  background-color: var(--color-bg-subtle);
+  cursor:           not-allowed;
+}
+
+.radio-group--disabled .radio-label {
+  cursor:  not-allowed;
+  opacity: 0.5;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * GROUP HINT
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.checkbox-group__hint {
+  margin-left: calc( 18px + var(--space-3) ); /* Align with label text */
+}

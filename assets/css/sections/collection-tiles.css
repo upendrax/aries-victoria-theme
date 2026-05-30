@@ -1,0 +1,145 @@
+/**
+ * Aries Victoria — Collection Tiles Section
+ * ────────────────────────────────────────────
+ * Two full-height category tiles side by side inside the container.
+ * Each tile uses the WC category thumbnail as its background.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * GRID — 2 equal columns
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.collection-tiles__grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   var(--space-3);
+}
+
+@media (max-width: 639px) {
+  .collection-tiles__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * INDIVIDUAL TILE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.collection-tile {
+  position:        relative;
+  display:         flex;
+  align-items:     flex-end;
+  aspect-ratio:    2 / 3;
+  overflow:        hidden;
+  text-decoration: none;
+  background:      var(--color-bg-surface); /* placeholder while image loads */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BACKGROUND IMAGE — subtle zoom on hover
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.collection-tile__bg {
+  position: absolute;
+  inset:    0;
+  z-index:  0;
+}
+
+.collection-tile__bg img {
+  width:           100%;
+  height:          100%;
+  object-fit:      cover;
+  object-position: center top;
+  display:         block;
+  transition:      transform var(--duration-500) var(--ease-out);
+}
+
+.collection-tile:hover .collection-tile__bg img {
+  transform: scale(1.05);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * GRADIENT OVERLAY — fade from transparent at top to dark at bottom
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.collection-tile__overlay {
+  position:   absolute;
+  inset:      0;
+  z-index:    1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72)  0%,
+    rgba(0, 0, 0, 0.28) 45%,
+    rgba(0, 0, 0, 0.00) 75%
+  );
+  transition: background var(--duration-300) var(--ease-out);
+}
+
+.collection-tile:hover .collection-tile__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82)  0%,
+    rgba(0, 0, 0, 0.38) 55%,
+    rgba(0, 0, 0, 0.05) 80%
+  );
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * TILE BODY — category name + CTA button
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.collection-tile__body {
+  position:       relative;
+  z-index:        var(--z-raised);
+  width:          100%;
+  padding:        var(--space-6) var(--space-6) var(--space-8);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-4);
+  align-items:    flex-start;
+}
+
+.collection-tile__name {
+  font-size:      clamp(var(--text-2xl), 3vw, var(--text-4xl));
+  font-weight:    var(--weight-black);
+  font-family:    var(--font-heading);
+  line-height:    var(--leading-tight);
+  letter-spacing: var(--tracking-tighter);
+  color:          #ffffff;
+}
+
+/* Outline button on dark background — force white palette */
+.collection-tile__cta.btn--outline {
+  color:        #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  background:   transparent !important;
+  transition:   border-color var(--duration-150) var(--ease-out),
+                background   var(--duration-150) var(--ease-out);
+}
+
+.collection-tile:hover .collection-tile__cta.btn--outline {
+  border-color: #ffffff !important;
+  background:   rgba(255, 255, 255, 0.14) !important;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * MOBILE — taller but not portrait-extreme
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .collection-tile {
+    aspect-ratio: 3 / 4;
+  }
+
+  .collection-tile__body {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+  }
+}

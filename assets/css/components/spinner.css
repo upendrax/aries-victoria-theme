@@ -1,0 +1,53 @@
+/**
+ * Aries Victoria — Spinner Component
+ * ─────────────────────────────────────
+ * @package AriasVictoria
+ */
+
+@keyframes av-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BASE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.spinner {
+  display:       inline-block;
+  flex-shrink:   0;
+  border-radius: var(--radius-full);
+  border:        2px solid var(--color-border-default);
+  border-top-color: currentColor;
+  animation:     av-spin var(--duration-700) var(--ease-linear) infinite;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SIZES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.spinner--xs { width: 12px; height: 12px; border-width: 1.5px; }
+.spinner--sm { width: 16px; height: 16px; border-width: 2px;   }
+.spinner--md { width: 24px; height: 24px; border-width: 2px;   }
+.spinner--lg { width: 36px; height: 36px; border-width: 3px;   }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * PAGE-LEVEL OVERLAY LOADER
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.spinner-overlay {
+  position:        fixed;
+  inset:           0;
+  z-index:         var(--z-modal);
+  background:      var(--color-bg-overlay);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  opacity:         0;
+  pointer-events:  none;
+  transition:      var(--transition-opacity);
+}
+
+.spinner-overlay.is-visible {
+  opacity:        1;
+  pointer-events: auto;
+}

@@ -1,0 +1,737 @@
+/**
+ * Aries Victoria — Filter Panel Component
+ * ─────────────────────────────────────────
+ * Dual-behaviour filter panel:
+ *   Mobile / tablet (< 1024px) — off-canvas drawer, slides in from left.
+ *   Desktop (≥ 1024px)         — inline push sidebar; layout-driven, no overlay.
+ *
+ * State is driven by the `.is-open` class (set by Alpine $store.filters).
+ * No Alpine x-show / x-transition directives on the panel itself — transitions
+ * are 100% CSS so the panel stays in the document flow on desktop.
+ *
+ * Sections: categories, price range, color swatches, size pills, availability.
+ *
+ * @package AriasVictoria
+ */
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BACKDROP  — mobile / tablet only
+ * Hidden on desktop via media query override.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel-backdrop {
+  position:         fixed;
+  inset:            0;
+  background-color: var(--primitive-black-a60);
+  z-index:          calc(var(--z-drawer) - 1);
+  backdrop-filter:  blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  opacity:          0;
+  pointer-events:   none;
+  transition:       opacity var(--duration-300) var(--ease-out);
+}
+
+.filter-panel-backdrop.is-visible {
+  opacity:        1;
+  pointer-events: auto;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * PANEL SHELL  — mobile base (fixed drawer, slides from left)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel {
+  position:         fixed;
+  top:              0;
+  left:             0;
+  bottom:           0;
+  width:            min(360px, 100vw);
+  background-color: #ffffff;
+  border-right:     none;
+  z-index:          var(--z-drawer);
+  display:          flex;
+  flex-direction:   column;
+  overflow:         hidden;
+  overscroll-behavior: contain;
+
+  /* Closed state — off screen left */
+  transform:   translateX(-100%);
+  visibility:  hidden;
+  /* visibility delay matches slide duration so panel is hidden after exit */
+  transition:  transform var(--duration-300) var(--ease-out),
+               visibility 0s linear var(--duration-300);
+}
+
+.filter-panel.is-open {
+  transform:  translateX(0);
+  visibility: visible;
+  /* Remove visibility delay on open so panel is immediately interactive */
+  transition: transform var(--duration-300) var(--ease-out),
+              visibility 0s;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * INNER WRAPPER
+ * Wraps header + body + footer. On desktop this carries the fixed sidebar
+ * width so content doesn't reflow while the outer shell animates its width.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel__inner {
+  display:        flex;
+  flex-direction: column;
+  flex:           1;
+  min-height:     0; /* allows flex children to overflow-scroll */
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * HEADER
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel__header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         0 var(--space-6);
+  height:          var(--header-height-mobile);
+  border-bottom:   1px solid var(--color-border-default);
+  flex-shrink:     0;
+}
+
+.filter-panel__title-row {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+}
+
+.filter-panel__title {
+  font-family:    var(--font-display);
+  font-size:      var(--text-sm);
+  font-weight:    var(--weight-black);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color:          var(--color-text-primary);
+  margin:         0;
+}
+
+.filter-panel__active-count {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  min-width:        20px;
+  height:           20px;
+  padding:          0 var(--space-1-5);
+  background-color: var(--color-interactive);
+  color:            var(--primitive-white);
+  font-family:      var(--font-mono);
+  font-size:        var(--text-2xs);
+  font-weight:      var(--weight-bold);
+  border-radius:    var(--radius-full);
+  line-height:      1;
+}
+
+.filter-panel__close {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           var(--touch-target);
+  height:          var(--touch-target);
+  color:           var(--color-text-secondary);
+  background:      none;
+  border:          none;
+  cursor:          pointer;
+  border-radius:   var(--radius-xs);
+  transition:      var(--transition-color), background-color var(--duration-150) var(--ease-standard);
+  margin-right:    calc(var(--space-1) * -1);
+}
+
+.filter-panel__close:hover           { color: var(--color-text-primary); background-color: var(--color-bg-hover); }
+.filter-panel__close:focus-visible   { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * BODY (scrollable)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel__body {
+  flex:       1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-panel__body::-webkit-scrollbar       { width: 4px; }
+.filter-panel__body::-webkit-scrollbar-track { background: transparent; }
+.filter-panel__body::-webkit-scrollbar-thumb { background: var(--color-border-subtle); border-radius: var(--radius-full); }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FILTER SECTIONS (accordion)
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-section {
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.filter-section:last-child { border-bottom: none; }
+
+/* Sort-by radio list */
+.filter-sort-list {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-3);
+  padding-bottom: var(--space-1);
+}
+
+.filter-sort-option {
+  width: 100%;
+}
+
+/* Section toggle button */
+.filter-section__toggle {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  width:           100%;
+  padding:         var(--space-4) var(--space-6);
+  background:      none;
+  border:          none;
+  cursor:          pointer;
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     var(--weight-semibold);
+  letter-spacing:  var(--tracking-wide);
+  text-transform:  uppercase;
+  color:           var(--color-text-primary);
+  text-align:      left;
+  min-height:      var(--touch-target);
+  gap:             var(--space-3);
+  transition:      var(--transition-color);
+}
+
+.filter-section__toggle:hover       { color: var(--color-text-secondary); }
+.filter-section__toggle:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+/* Chevron animation */
+.filter-section__chevron {
+  display:    flex;
+  flex-shrink: 0;
+  transition: transform var(--duration-200) var(--ease-standard);
+}
+
+.filter-section__chevron.is-open { transform: rotate(180deg); }
+
+/* Active indicator dot (shown when filter has active selections) */
+.filter-section__active-dot {
+  width:            6px;
+  height:           6px;
+  border-radius:    var(--radius-full);
+  background-color: var(--color-interactive);
+  flex-shrink:      0;
+  margin-left:      auto;
+  margin-right:     var(--space-1);
+}
+
+/* Section content wrapper */
+.filter-section__content {
+  padding:    0 var(--space-6) var(--space-5);
+  overflow:   hidden; /* required for x-collapse */
+}
+
+/* Non-toggle section (availability) */
+.filter-section--no-toggle .filter-section__content {
+  padding: var(--space-4) var(--space-6);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * CATEGORIES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-category-list {
+  list-style: none;
+  padding:    0;
+  margin:     0;
+  display:    flex;
+  flex-direction: column;
+  gap:        var(--space-0-5);
+}
+
+.filter-category-item { list-style: none; }
+
+.filter-category-link {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         var(--space-2) var(--space-3);
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     var(--weight-normal);
+  color:           var(--color-text-secondary);
+  text-decoration: none;
+  border-radius:   var(--radius-xs);
+  transition:      var(--transition-color), background-color var(--duration-150) var(--ease-standard);
+}
+
+.filter-category-link:hover {
+  color:            var(--color-text-primary);
+  background-color: var(--color-bg-hover);
+}
+
+.filter-category-item.is-active .filter-category-link {
+  color:       var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+  background-color: var(--color-bg-active);
+}
+
+.filter-category-link:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.filter-category-count {
+  font-size:  var(--text-xs);
+  color:      var(--color-text-tertiary);
+  font-family: var(--font-mono);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * PRICE RANGE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+/* Visual range track */
+.price-range-track {
+  position:      relative;
+  height:        4px;
+  background-color: var(--color-bg-elevated);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-5);
+}
+
+.price-range-fill {
+  position:         absolute;
+  top:              0;
+  bottom:           0;
+  left:             var(--fill-left, 0%);
+  right:            calc(100% - var(--fill-right, 100%));
+  background-color: var(--color-interactive);
+  border-radius:    var(--radius-full);
+  transition:       left var(--duration-100) var(--ease-standard),
+                    right var(--duration-100) var(--ease-standard);
+}
+
+/* Inputs row */
+.price-range-inputs {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-3);
+}
+
+.price-range-input-wrap {
+  display:          flex;
+  align-items:      center;
+  gap:              var(--space-1);
+  flex:             1;
+  background-color: var(--color-bg-base);
+  border:           1px solid var(--color-border-default);
+  border-radius:    var(--radius-xs);
+  padding:          var(--space-1-5) var(--space-3);
+  transition:       border-color var(--duration-150) var(--ease-standard);
+}
+
+.price-range-input-wrap:focus-within {
+  border-color: var(--color-border-focus);
+}
+
+.price-range-label {
+  font-family:  var(--font-mono);
+  font-size:    var(--text-xs);
+  color:        var(--color-text-tertiary);
+  flex-shrink:  0;
+}
+
+.price-range-input {
+  width:       100%;
+  background:  none;
+  border:      none;
+  outline:     none;
+  font-family: var(--font-mono);
+  font-size:   var(--text-sm);
+  font-weight: var(--weight-medium);
+  color:       var(--color-text-primary);
+  text-align:  right;
+  appearance:  textfield;
+  -moz-appearance: textfield;
+}
+
+.price-range-input::-webkit-inner-spin-button,
+.price-range-input::-webkit-outer-spin-button { appearance: none; }
+
+.price-range-sep {
+  font-size:  var(--text-sm);
+  color:      var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * COLOR SWATCHES
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-swatches {
+  display:     flex;
+  flex-wrap:   wrap;
+  gap:         var(--space-2);
+}
+
+.filter-swatch {
+  --swatch-size:   24px;
+  --ring-width:    2px;
+  --ring-offset:   2px;
+
+  cursor:    pointer;
+  position:  relative;
+  display:   block;
+  flex-shrink: 0;
+}
+
+.filter-swatch__circle {
+  display:          block;
+  width:            var(--swatch-size);
+  height:           var(--swatch-size);
+  border-radius:    var(--radius-full);
+  background-color: var(--swatch-color, var(--primitive-gray-400));
+  border:           1.5px solid var(--color-border-subtle);
+  outline:          var(--ring-width) solid transparent;
+  outline-offset:   var(--ring-offset);
+  transition:       outline-color var(--duration-150) var(--ease-standard),
+                    transform     var(--duration-150) var(--ease-standard);
+}
+
+.filter-swatch:hover .filter-swatch__circle {
+  transform: scale(1.1);
+}
+
+/* Checked state */
+.filter-swatch.is-active .filter-swatch__circle,
+.filter-swatch input:checked ~ .filter-swatch__circle {
+  outline-color: var(--color-text-primary);
+  transform:     scale(1.1);
+}
+
+/* Focus-visible (keyboard) */
+.filter-swatch input:focus-visible ~ .filter-swatch__circle {
+  outline-color: var(--color-border-focus);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * SIZE PILLS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-sizes {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       var(--space-2);
+}
+
+.filter-size-pill {
+  cursor:  pointer;
+  display: block;
+}
+
+.filter-size-pill__label {
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  min-width:        44px;
+  height:           36px;
+  padding:          0 var(--space-3);
+  background-color: var(--color-bg-base);
+  border:           1px solid var(--color-border-default);
+  border-radius:    var(--radius-xs);
+  font-family:      var(--font-mono);
+  font-size:        var(--text-xs);
+  font-weight:      var(--weight-semibold);
+  letter-spacing:   var(--tracking-wider);
+  color:            var(--color-text-secondary);
+  transition:       border-color var(--duration-150) var(--ease-standard),
+                    background-color var(--duration-150) var(--ease-standard),
+                    color var(--duration-150) var(--ease-standard);
+  user-select:      none;
+}
+
+.filter-size-pill:hover .filter-size-pill__label {
+  border-color:     var(--color-border-strong);
+  color:            var(--color-text-primary);
+  background-color: var(--color-bg-active);
+}
+
+/* Checked / active state */
+.filter-size-pill.is-active .filter-size-pill__label,
+.filter-size-pill input:checked ~ .filter-size-pill__label {
+  background-color: var(--color-text-primary);
+  color:            var(--color-bg-base);
+  border-color:     var(--color-text-primary);
+}
+
+.filter-size-pill input:focus-visible ~ .filter-size-pill__label {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * AVAILABILITY TOGGLE
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-availability {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-3);
+  cursor:      pointer;
+  user-select: none;
+}
+
+.filter-availability__track {
+  --track-width:  44px;
+  --track-height: 24px;
+  --thumb-size:   18px;
+  --thumb-offset: 3px;
+
+  display:          inline-flex;
+  align-items:      center;
+  width:            var(--track-width);
+  height:           var(--track-height);
+  background-color: var(--color-bg-elevated);
+  border-radius:    var(--radius-full);
+  padding:          var(--thumb-offset);
+  transition:       background-color var(--duration-200) var(--ease-standard);
+  flex-shrink:      0;
+  cursor:           pointer;
+}
+
+.filter-availability__track[aria-checked="true"] {
+  background-color: var(--color-interactive);
+}
+
+.filter-availability__thumb {
+  width:            var(--thumb-size);
+  height:           var(--thumb-size);
+  background-color: var(--primitive-white);
+  border-radius:    var(--radius-full);
+  box-shadow:       var(--shadow-xs);
+  transform:        translateX(0);
+  transition:       transform var(--duration-200) var(--ease-spring);
+  flex-shrink:      0;
+}
+
+.filter-availability__track[aria-checked="true"] .filter-availability__thumb {
+  transform: translateX( calc(var(--track-width) - var(--thumb-size) - (var(--thumb-offset) * 2)) );
+}
+
+/* Sync checked checkbox with track */
+.filter-availability input:checked ~ .filter-availability__track {
+  background-color: var(--color-interactive);
+}
+
+.filter-availability input:checked ~ .filter-availability__track .filter-availability__thumb {
+  transform: translateX( calc(var(--track-width) - var(--thumb-size) - (var(--thumb-offset) * 2)) );
+}
+
+.filter-availability input:focus-visible ~ .filter-availability__track {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.filter-availability__label {
+  font-family:  var(--font-body);
+  font-size:    var(--text-sm);
+  font-weight:  var(--weight-medium);
+  color:        var(--color-text-primary);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * FOOTER ACTIONS
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.filter-panel__footer {
+  border-top:    1px solid var(--color-border-default);
+  padding:       var(--space-5) var(--space-6);
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-4);
+  flex-shrink:   0;
+}
+
+.filter-panel__clear {
+  font-family:     var(--font-body);
+  font-size:       var(--text-sm);
+  font-weight:     var(--weight-medium);
+  letter-spacing:  var(--tracking-wide);
+  text-transform:  uppercase;
+  color:           var(--color-text-secondary);
+  text-decoration: none;
+  white-space:     nowrap;
+  flex-shrink:     0;
+  transition:      var(--transition-color);
+}
+
+.filter-panel__clear:hover { color: var(--color-text-primary); }
+
+.filter-panel__clear:focus-visible {
+  outline:        2px solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius:  var(--radius-xs);
+}
+
+.filter-panel__clear--disabled {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor:  default;
+}
+
+/* View Results button takes remaining space */
+.filter-panel__footer .btn { flex: 1; }
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * DESKTOP  ≥ 1024px — Inline push sidebar (Nike-style)
+ * The panel lives in the document flow. It expands from width: 0 to the
+ * sidebar width, pushing the product grid. No overlay, no scroll lock.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 1024px) {
+
+  /* ── Sidebar dimension token ── */
+  :root { --filter-sidebar-width: 280px; }
+
+
+  /* ── No backdrop on desktop ── */
+  .filter-panel-backdrop { display: none !important; }
+
+
+  /* ── Override mobile fixed/drawer positioning ── */
+  .filter-panel {
+    position:    sticky;
+    top:         var(--header-height, 64px);
+    bottom:      auto;
+    left:        auto;
+    height:      auto;          /* not full-viewport height */
+    max-height:  calc(100dvh - var(--header-height, 64px));
+
+    width:       0;             /* collapsed by default */
+    overflow-x:  hidden;
+    overflow-y:  auto;          /* panel itself is the scroll container */
+    overscroll-behavior: contain;
+    flex-shrink: 0;
+
+    /* No overlay z-index needed */
+    z-index:     1;
+
+    /* Reset mobile transform */
+    transform:   none;
+    visibility:  visible;
+
+    /* Push animation — width instead of translate */
+    transition:  width var(--duration-300) var(--ease-out);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-subtle) transparent;
+  }
+
+  .filter-panel::-webkit-scrollbar       { width: 4px; }
+  .filter-panel::-webkit-scrollbar-track { background: transparent; }
+  .filter-panel::-webkit-scrollbar-thumb { background: var(--color-border-subtle); border-radius: var(--radius-full); }
+
+  .filter-panel.is-open {
+    width:      var(--filter-sidebar-width);
+    transform:  none;
+    visibility: visible;
+    transition: width var(--duration-300) var(--ease-out);
+  }
+
+
+  /* ── Inner wrapper: fixed width prevents content reflow during animation ── */
+  .filter-panel__inner {
+    width:     var(--filter-sidebar-width);
+    min-width: var(--filter-sidebar-width);
+  }
+
+
+  /* ── Panel itself is the scroll container on desktop ── */
+  /* Body no longer needs inner scroll */
+  .filter-panel__body {
+    overflow-y: visible;
+    flex:       none;
+  }
+
+
+  /* ── Sticky header inside the panel ─────────────────────────────────────── */
+  /* Sticks to the top of the panel's own scroll container */
+  .filter-panel__header {
+    position:         sticky;
+    top:              0;
+    z-index:          1;
+    background-color: var(--color-bg-surface);
+  }
+
+
+  /* ── Sticky footer inside the panel ─────────────────────────────────────── */
+  /* Sticks to the bottom of the panel's own scroll container */
+  .filter-panel__footer {
+    position:         sticky;
+    bottom:           0;
+    z-index:          1;
+    background-color: var(--color-bg-surface);
+  }
+
+
+  /* ── Section padding adjustments for narrower sidebar ── */
+  .filter-section__toggle,
+  .filter-section__content,
+  .filter-section--no-toggle .filter-section__content {
+    padding-left:  var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .filter-panel__header,
+  .filter-panel__footer {
+    padding-left:  var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * REDUCED MOTION
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .filter-panel {
+    transition: none;
+  }
+
+  .filter-panel.is-open {
+    transition: none;
+  }
+
+  .filter-panel-backdrop {
+    transition: none;
+  }
+
+  .filter-availability__thumb,
+  .filter-swatch__circle,
+  .filter-size-pill__label { transition: none; }
+
+}

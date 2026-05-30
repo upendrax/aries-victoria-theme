@@ -1,0 +1,62 @@
+/**
+ * Aries Victoria — Select Component
+ * ────────────────────────────────────
+ * @package AriasVictoria
+ */
+
+.input-group--select .input-group__field-wrap {
+  position: relative;
+}
+
+/* ── Custom Select ───────────────────────────────── */
+.select {
+  appearance:         none;
+  -webkit-appearance: none;
+  padding-right:      calc( var(--input-padding-x) + var(--icon-md) + var(--space-3) );
+  cursor:             pointer;
+  background-color:   var(--input-bg);
+}
+
+.select:hover:not(:disabled) {
+  border-color: var(--input-border-hover);
+}
+
+.select:focus {
+  border-color: var(--input-border-focus);
+  box-shadow:   var(--shadow-input-focus);
+  outline:      none;
+}
+
+/* ── Chevron icon ────────────────────────────────── */
+.select-wrap__chevron {
+  position:       absolute;
+  right:          var(--input-padding-x);
+  top:            50%;
+  transform:      translateY(-50%);
+  color:          var(--color-text-tertiary);
+  pointer-events: none;
+  width:          var(--icon-md);
+  height:         var(--icon-md);
+  display:        flex;
+  align-items:    center;
+  transition:     var(--transition-transform);
+}
+
+/* Rotate chevron when select is open (best-effort — browser support varies) */
+.select:focus ~ .select-wrap__chevron {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* ── Disabled ────────────────────────────────────── */
+.input-group--disabled .select,
+.select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ── Option elements (limited styling — browser-controlled) */
+.select option {
+  background-color: var(--color-bg-surface);
+  color:            var(--color-text-primary);
+  padding:          var(--space-2) var(--space-4);
+}

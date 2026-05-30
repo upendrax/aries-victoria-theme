@@ -1,0 +1,117 @@
+/**
+ * Aries Victoria — Shadow & Elevation Tokens
+ * ────────────────────────────────────────────
+ * Elevation system for the dark theme.
+ * Shadows use semi-transparent black to create
+ * depth without breaking the monochromatic palette.
+ *
+ * Also includes glow effects for interactive/accent elements.
+ *
+ * @package AriasVictoria
+ */
+
+:root {
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * ELEVATION SHADOWS
+   * Dark theme — shadow depth uses black alpha values.
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** No shadow — base/flat surfaces */
+  --shadow-none:        none;
+
+  /** Extra small — subtle differentiation (table rows, tags) */
+  --shadow-xs:
+    0 1px 2px var(--primitive-black-a32);
+
+  /** Small — cards at rest, input fields */
+  --shadow-sm:
+    0 1px 3px  var(--primitive-black-a40),
+    0 1px 2px  var(--primitive-black-a24);
+
+  /** Medium — hovered cards, dropdowns */
+  --shadow-md:
+    0 4px 6px  -1px var(--primitive-black-a40),
+    0 2px 4px  -1px var(--primitive-black-a24);
+
+  /** Large — drawers, sticky headers */
+  --shadow-lg:
+    0 10px 15px -3px var(--primitive-black-a40),
+    0 4px  6px  -2px var(--primitive-black-a24);
+
+  /** Extra large — modals, full-screen overlays */
+  --shadow-xl:
+    0 20px 25px -5px  var(--primitive-black-a40),
+    0 10px 10px -5px  var(--primitive-black-a24);
+
+  /** 2XL — popped out product cards, feature highlights */
+  --shadow-2xl:
+    0 25px 50px -12px var(--primitive-black-a80);
+
+  /** Inner — pressed/inset states, embossed inputs */
+  --shadow-inner:
+    inset 0 2px 4px 0 var(--primitive-black-a40);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * GLOW EFFECTS
+   * Accent-coloured glows for interactive elements, focus states,
+   * and brand moments. Used sparingly.
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Soft white glow — hero elements, featured product cards */
+  --glow-white-sm:      0 0 12px  var(--primitive-white-a16);
+  --glow-white-md:      0 0 24px  var(--primitive-white-a12);
+
+  /** Blue glow — focus indicators, interactive hover on dark */
+  --glow-blue-sm:       0 0 12px  rgba(38, 110, 241, 0.25);
+  --glow-blue-md:       0 0 24px  rgba(38, 110, 241, 0.20);
+  --glow-blue-lg:       0 0 40px  rgba(38, 110, 241, 0.15);
+
+  /** Red glow — error states, destructive confirmations */
+  --glow-red-sm:        0 0 12px  rgba(222, 17, 53, 0.25);
+  --glow-red-md:        0 0 24px  rgba(222, 17, 53, 0.20);
+
+  /** Green glow — success confirmations */
+  --glow-green-sm:      0 0 12px  rgba(14, 131, 69, 0.25);
+
+
+  /* ─────────────────────────────────────────────────────────────────────────
+   * SEMANTIC SHADOW ALIASES
+   * Map abstract elevation concepts to component usage.
+   * ───────────────────────────────────────────────────────────────────────── */
+
+  /** Cards at resting state */
+  --shadow-card:        var(--shadow-none);
+
+  /** Cards on hover */
+  --shadow-card-hover:  var(--shadow-md);
+
+  /** Sticky header on scroll */
+  --shadow-header:      var(--shadow-lg);
+
+  /** Dropdown menus */
+  --shadow-dropdown:    var(--shadow-lg);
+
+  /** Cart / filter drawers */
+  --shadow-drawer:      var(--shadow-2xl);
+
+  /** Modals */
+  --shadow-modal:       var(--shadow-2xl);
+
+  /** Toasts / notifications */
+  --shadow-toast:       var(--shadow-lg);
+
+  /** Focused input field */
+  --shadow-input-focus: 0 0 0 3px var(--primitive-blue-a24);
+
+  /** Focused input — error state */
+  --shadow-input-error: 0 0 0 3px var(--primitive-red-a16);
+
+  /** Focused input — success state */
+  --shadow-input-success: 0 0 0 3px var(--primitive-green-a16);
+
+  /** Button focus ring */
+  --shadow-btn-focus:   0 0 0 3px var(--primitive-blue-a24);
+
+}
